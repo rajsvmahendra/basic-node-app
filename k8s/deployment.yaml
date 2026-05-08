@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: basic-node-app-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: basic-node-app
+
+  template:
+    metadata:
+      labels:
+        app: basic-node-app
+
+    spec:
+      containers:
+      - name: basic-node-app-container
+        image: 240352458513.dkr.ecr.ap-south-1.amazonaws.com/basic-node-app:latest
+
+        ports:
+        - containerPort: 3000
